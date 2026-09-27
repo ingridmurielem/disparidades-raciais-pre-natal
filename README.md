@@ -7,6 +7,11 @@ O arquivo nacional contém registros de todos os estados. Este recorte mantém a
 ## Arquivo
 
 - `SINASC_2020_RS.csv` — 130.742 registros, 61 colunas, separado por `;`
+- `filtrar_rs.py` — script que gera esse recorte a partir do arquivo nacional
+
+```bash
+python3 filtrar_rs.py /caminho/SINASC_2020.csv -o SINASC_2020_RS.csv
+```
 
 ## Filtro
 
