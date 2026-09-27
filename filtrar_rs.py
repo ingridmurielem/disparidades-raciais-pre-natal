@@ -8,15 +8,44 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 from collections import Counter
 from pathlib import Path
 
 
 UF_RS = "43"
+_ANO = re.compile(r"(?:19|20)\d{2}")
 
 
 def prefixo_uf(codigo: str | None) -> str:
     return (codigo or "").strip()[:2]
+
+
+def ano_no_nome(origem: Path) -> str | None:
+    achados = _ANO.findall(origem.stem)
+    return achados[-1] if achados else None
+
+
+def ano_em_dtnasc(origem: Path) -> str | None:
+    with origem.open(newline="", encoding="utf-8") as entrada:
+        leitor = csv.DictReader(entrada, delimiter=";")
+        if not leitor.fieldnames or "DTNASC" not in leitor.fieldnames:
+            return None
+        for linha in leitor:
+            data = (linha.get("DTNASC") or "").strip()
+            if len(data) >= 8 and data[-4:].isdigit():
+                return data[-4:]
+    return None
+
+
+def destino_padrao(origem: Path) -> Path:
+    ano = ano_no_nome(origem) or ano_em_dtnasc(origem)
+    if not ano:
+        raise SystemExit(
+            "Não foi possível identificar o ano do SINASC no nome do arquivo "
+            "nem em DTNASC. Informe a saída com -o."
+        )
+    return Path(f"sinasc_{ano}_RS.csv")
 
 
 def filtrar(origem: Path, destino: Path) -> dict[str, int]:
@@ -83,8 +112,8 @@ def parse_args() -> argparse.Namespace:
         "-o",
         "--destino",
         type=Path,
-        default=Path("SINASC_2020_RS.csv"),
-        help="CSV de saída. Padrão: SINASC_2020_RS.csv",
+        default=None,
+        help="CSV de saída. Padrão: sinasc_<ano>_RS.csv, com o ano do arquivo de origem.",
     )
     return parser.parse_args()
 
@@ -94,8 +123,9 @@ def main() -> None:
     if not args.origem.is_file():
         raise SystemExit(f"Arquivo de origem não encontrado: {args.origem}")
 
-    resumo = filtrar(args.origem, args.destino)
-    print(f"arquivo_gerado={args.destino}")
+    destino = args.destino or destino_padrao(args.origem)
+    resumo = filtrar(args.origem, destino)
+    print(f"arquivo_gerado={destino}")
     for chave, valor in resumo.items():
         print(f"{chave}={valor}")
 
