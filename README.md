@@ -7,10 +7,12 @@ O arquivo nacional contém registros de todos os estados. Este recorte mantém a
 ## Arquivo
 
 - `SINASC_2020_RS.csv` — 130.742 registros, 61 colunas, separado por `;`
-- `filtrar_rs.py` — script que gera esse recorte a partir do arquivo nacional
+- `filtrar_rs.py` — recorte do Brasil para residentes do RS
+- `filtrar_poa.py` — recorte para residentes de Porto Alegre (`CODMUNRES` = `431490`)
 
 ```bash
 python3 filtrar_rs.py /caminho/SINASC_2020.csv -o SINASC_2020_RS.csv
+python3 filtrar_poa.py SINASC_2020_RS.csv
 ```
 
 ## Filtro
@@ -18,6 +20,7 @@ python3 filtrar_rs.py /caminho/SINASC_2020.csv -o SINASC_2020_RS.csv
 | Critério | Variável | Valor |
 |---|---|---|
 | Residência da mãe no RS | `CODMUNRES` | começa com `43` |
+| Residência da mãe em Porto Alegre | `CODMUNRES` | `431490` |
 
 No SINASC, o código do município já inclui a UF. Por isso `43` seleciona o Rio Grande do Sul.
 
