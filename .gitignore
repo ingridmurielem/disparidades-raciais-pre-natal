@@ -2,6 +2,7 @@
 .env
 .env.*
 __pycache__/
-SINASC_2020.csv
 *.dta
 *.dbc
+/SINASC_20??.csv
+/planilhas/SINASC_20??.csv
