@@ -1,18 +1,22 @@
-# SINASC 2020 — Rio Grande do Sul
+# SINASC — Rio Grande do Sul e Porto Alegre
 
-Microdados de nascidos vivos do [SINASC](https://datasus.saude.gov.br/) (Sistema de Informações sobre Nascidos Vivos) filtrados para o Rio Grande do Sul.
+Microdados de nascidos vivos do [SINASC](https://datasus.saude.gov.br/) (Sistema de Informações sobre Nascidos Vivos).
 
-O arquivo nacional contém registros de todos os estados. Este recorte mantém apenas mães **residentes no RS**, usando `CODMUNRES` com prefixo `43`.
+O arquivo nacional passa por dois filtros: primeiro o Rio Grande do Sul (`CODMUNRES` começa com `43`) e depois Porto Alegre (`CODMUNRES` = `431490`). A coluna `DTRECORIGA` é removida no recorte de POA, porque veio 100% vazia.
 
-## Arquivo
+## Planilhas (`planilhas/`)
 
-- `SINASC_2020_RS.csv` — 130.742 registros, 61 colunas, separado por `;`
-- `filtrar_rs.py` — recorte do Brasil para residentes do RS
-- `filtrar_poa.py` — recorte para residentes de Porto Alegre (`CODMUNRES` = `431490`)
+| Ano | RS (residência da mãe) | Porto Alegre |
+|---|---:|---:|
+| 2017 | 141.568 | 18.490 |
+| 2018 | 140.047 | 17.579 |
+| 2019 | 134.596 | 16.520 |
+| 2020 | 130.742 | 15.687 |
+| 2021 | 124.446 | 14.153 |
 
 ```bash
-python3 filtrar_rs.py /caminho/SINASC_2020.csv -o SINASC_2020_RS.csv
-python3 filtrar_poa.py SINASC_2020_RS.csv
+python3 filtrar_rs.py /caminho/SINASC_2017.csv -o planilhas/sinasc_2017_RS.csv
+python3 filtrar_poa.py planilhas/sinasc_2017_RS.csv -o planilhas/sinasc_2017_POA.csv
 ```
 
 ## Filtro
@@ -26,4 +30,15 @@ No SINASC, o código do município já inclui a UF. Por isso `43` seleciona o Ri
 
 ## Fonte
 
-DATASUS / SINASC 2020. Recorte feito a partir do arquivo nacional `SINASC_2020.csv`.
+DATASUS / SINASC 2017–2021.
+
+## Notebooks
+
+A limpeza (seção 4.5) está em `notebooks/04_5_limpeza.ipynb`, com Pandas.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook notebooks/04_5_limpeza.ipynb
+```

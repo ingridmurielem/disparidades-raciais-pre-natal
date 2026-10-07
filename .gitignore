@@ -1,6 +1,8 @@
 .DS_Store
 .env
 .env.*
+.venv/
+.ipynb_checkpoints/
 __pycache__/
 *.dta
 *.dbc

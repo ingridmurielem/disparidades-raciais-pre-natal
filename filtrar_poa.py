@@ -10,6 +10,7 @@ import csv
 from pathlib import Path
 
 COD_POA = "431490"
+COLUNAS_EXCLUIDAS = {"DTRECORIGA"}
 
 
 def destino_padrao(origem: Path) -> Path:
@@ -28,12 +29,14 @@ def filtrar(origem: Path, destino: Path) -> tuple[int, int]:
         if not leitor.fieldnames or "CODMUNRES" not in leitor.fieldnames:
             raise ValueError("CSV de origem precisa da coluna CODMUNRES.")
 
+        colunas = [c for c in leitor.fieldnames if c not in COLUNAS_EXCLUIDAS]
         escritor = csv.DictWriter(
             saida,
-            fieldnames=leitor.fieldnames,
+            fieldnames=colunas,
             delimiter=";",
             quoting=csv.QUOTE_ALL,
             lineterminator="\n",
+            extrasaction="ignore",
         )
         escritor.writeheader()
 
@@ -54,8 +57,8 @@ def main() -> None:
         "origem",
         type=Path,
         nargs="?",
-        default=Path("SINASC_2020_RS.csv"),
-        help="CSV já filtrado do RS. Padrão: SINASC_2020_RS.csv",
+        default=Path("planilhas/SINASC_2020_RS.csv"),
+        help="CSV já filtrado do RS. Padrão: planilhas/SINASC_2020_RS.csv",
     )
     parser.add_argument(
         "-o",

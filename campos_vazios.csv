@@ -1,0 +1,10 @@
+Campo;Vazios;% vazio;Uso na análise
+CODANOMAL;15.487;98,73%;"Vazio esperado. Só preenche quando há anomalia. Ler junto com IDANOMAL = 1."
+DTULTMENST;13.452;85,75%;"Não usar como variável principal. Preferir SEMAGESTAC ou GESTACAO. Em POA a perda é maior do que no RS (69,9%)."
+IDADEPAI;9.180;58,52%;"Usar somente declarando o missing. Em POA a perda é maior do que no RS (33,2%)."
+SERIESCMAE;5.262;33,54%;"Complemento de escolaridade. Preferir ESCMAE ou ESCMAE2010."
+NATURALMAE;251;1,60%;"Naturalidade da mãe. Perda baixa."
+CODMUNNATU;251;1,60%;"Município de naturalidade da mãe. Perda baixa."
+CODUFNATU;251;1,60%;"UF de naturalidade da mãe. Perda baixa."
+MESPRENAT;208;1,33%;"Mês de início do pré-natal."
+CODESTAB;94;0,60%;"Estabelecimento de saúde (CNES)."
