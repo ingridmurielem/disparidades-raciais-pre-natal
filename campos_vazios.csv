@@ -1,10 +1,13 @@
 Campo;Vazios;% vazio;Uso na análise
-CODANOMAL;15.487;98,73%;"Vazio esperado. Só preenche quando há anomalia. Ler junto com IDANOMAL = 1."
-DTULTMENST;13.452;85,75%;"Não usar como variável principal. Preferir SEMAGESTAC ou GESTACAO. Em POA a perda é maior do que no RS (69,9%)."
-IDADEPAI;9.180;58,52%;"Usar somente declarando o missing. Em POA a perda é maior do que no RS (33,2%)."
-SERIESCMAE;5.262;33,54%;"Complemento de escolaridade. Preferir ESCMAE ou ESCMAE2010."
-NATURALMAE;251;1,60%;"Naturalidade da mãe. Perda baixa."
-CODMUNNATU;251;1,60%;"Município de naturalidade da mãe. Perda baixa."
-CODUFNATU;251;1,60%;"UF de naturalidade da mãe. Perda baixa."
-MESPRENAT;208;1,33%;"Mês de início do pré-natal."
-CODESTAB;94;0,60%;"Estabelecimento de saúde (CNES)."
+CODANOMAL;76.592;98,68;Vazio esperado. Só preenche quando há anomalia. Ler junto com IDANOMAL = 1.
+DTULTMENST;67.454;86,91;Não usar como variável principal. Preferir SEMAGESTAC ou GESTACAO.
+IDADEPAI;44.510;57,34;Usar somente declarando o missing.
+SERIESCMAE;26.894;34,65;Complemento de escolaridade. Preferir ESCMAE ou ESCMAE2010.
+MESPRENAT;1.450;1,87;Mês de início do pré-natal. 99 já virou NA.
+CODUFNATU;1.101;1,42;UF de naturalidade da mãe. Perda baixa.
+CODMUNNATU;1.101;1,42;Município de naturalidade da mãe. Perda baixa.
+NATURALMAE;1.101;1,42;Naturalidade da mãe. Perda baixa.
+KOTELCHUCK;658;0,85;Não usar como variável principal.
+CODESTAB;511;0,66;Estabelecimento de saúde (CNES).
+CODOCUPMAE;375;0,48;
+TPMETESTIM;371;0,48;
