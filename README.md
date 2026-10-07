@@ -34,11 +34,16 @@ DATASUS / SINASC 2017–2021.
 
 ## Notebooks
 
-A limpeza (seção 4.5) está em `notebooks/04_5_limpeza.ipynb`, com Pandas.
+| Arquivo | Conteúdo |
+|---|---|
+| `notebooks/04_5_limpeza.ipynb` | Importação, unificação 2017–2021, faltantes, variáveis de análise |
+| `notebooks/04_6_dashboards.ipynb` | Painéis: pré-natal × cesárea × baixo peso; períodos da pandemia; população negra |
+
+As figuras saem em `figuras/`.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-jupyter notebook notebooks/04_5_limpeza.ipynb
+jupyter notebook notebooks/04_6_dashboards.ipynb
 ```

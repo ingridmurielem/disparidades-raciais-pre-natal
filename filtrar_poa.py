@@ -1,6 +1,7 @@
 """Filtra o CSV do RS para mães residentes em Porto Alegre.
 
 Use depois do filtrar_rs.py. O código IBGE de Porto Alegre é 431490.
+Remove `DTRECORIGA` (vazia) e `CONTADOR` (índice do registro, sem uso analítico).
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import csv
 from pathlib import Path
 
 COD_POA = "431490"
-COLUNAS_EXCLUIDAS = {"DTRECORIGA"}
+COLUNAS_EXCLUIDAS = {"DTRECORIGA", "CONTADOR"}
 
 
 def destino_padrao(origem: Path) -> Path:
