@@ -3,3 +3,4 @@ jupyter
 notebook
 matplotlib
 seaborn
+scikit-learn>=1.3

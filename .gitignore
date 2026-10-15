@@ -3,6 +3,8 @@
 .env.*
 .venv/
 .matplotlib/
+.jupyter/
+.ipython/
 .ipynb_checkpoints/
 __pycache__/
 *.dta

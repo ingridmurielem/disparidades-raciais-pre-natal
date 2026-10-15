@@ -40,6 +40,8 @@ DATASUS / SINASC 2018–2022.
 |---|---|
 | `notebooks/04_5_limpeza.ipynb` | Importação, unificação 2018–2022, faltantes, variáveis de análise |
 | `notebooks/04_6_dashboards.ipynb` | Painéis: pré-natal × cesárea × baixo peso; períodos da pandemia/ESPIN; população negra |
+| `notebooks/04_7_kmeans.ipynb` | K-médias no perfil da gestação (idade, consultas, semanas, peso); cesárea, baixo peso e raça só na leitura |
+| `notebooks/04_8_classificadores.ipynb` | Árvore de decisão, floresta aleatória e Naive Bayes para a via de parto; teste em 2022 |
 
 As figuras saem em `figuras/`. A base limpa é `planilhas/sinasc_poa_2018_2022_limpo.csv`.
 
