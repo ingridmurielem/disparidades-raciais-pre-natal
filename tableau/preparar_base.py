@@ -1,8 +1,8 @@
 """Exporta os agrupamentos do K-médias para o Tableau.
 
 Mesma preparação e o mesmo k do notebook 04_7_kmeans: idade da mãe,
-consultas, semanas e peso. Cesárea, baixo peso e raça/cor só entram
-na leitura.
+consultas, semanas e peso. Cesárea, baixo peso, raça/cor e setor do
+hospital só entram na leitura. O setor não entra na distância.
 """
 
 import os
@@ -17,7 +17,9 @@ from sklearn.preprocessing import StandardScaler
 
 RAIZ = Path(__file__).resolve().parents[1]
 ORIGEM = RAIZ / "planilhas" / "sinasc_poa_2018_2022_limpo.csv"
+CNES_ORIGEM = RAIZ / "cnes" / "estabelecimentos_parto_poa.csv"
 DESTINO = Path(__file__).resolve().parent / "sinasc_poa_agrupamentos.csv"
+DESTINO_XLSX = Path(__file__).resolve().parent / "sinasc_poa_agrupamentos.xlsx"
 
 ATRIBUTOS = ["IDADEMAE", "CONSPRENAT", "SEMAGESTAC", "PESO"]
 NOMES = {
@@ -51,12 +53,48 @@ def via(codigo):
     return "Sem informação"
 
 
+def texto_codigo(valor) -> str:
+    if pd.isna(valor):
+        return ""
+    texto = str(valor).strip()
+    if texto.endswith(".0"):
+        texto = texto[:-2]
+    return texto
+
+
+def setor_hospital(base: pd.DataFrame) -> pd.DataFrame:
+    """Setor só para parto em hospital de Porto Alegre com ficha no CNES."""
+    cnes = pd.read_csv(CNES_ORIGEM, sep=";", dtype=str)
+    cnes["CNES"] = cnes["CNES"].map(texto_codigo).map(lambda c: c.zfill(7) if c else "")
+    base = base.copy()
+    base["CNES"] = base["CODESTAB"].map(texto_codigo).map(lambda c: c.zfill(7) if c else "")
+    base = base.merge(
+        cnes[["CNES", "Estabelecimento", "Tipo", "Setor"]],
+        on="CNES",
+        how="left",
+    )
+    em_poa = base["CODMUNNASC"].map(texto_codigo).eq("431490")
+    tipo = base["Tipo"].fillna("")
+    hospital = tipo.str.contains("HOSPITAL") & ~tipo.str.contains("PRE-HOSPITALAR")
+    com_setor = em_poa & hospital & base["Setor"].notna()
+    base["Setor leitura"] = pd.NA
+    base["Estabelecimento leitura"] = pd.NA
+    base.loc[com_setor, "Estabelecimento leitura"] = base.loc[com_setor, "Estabelecimento"]
+    base.loc[com_setor & base["Setor"].eq("Público"), "Setor leitura"] = "Público"
+    base.loc[
+        com_setor & base["Setor"].eq("Privado sem fins lucrativos"),
+        "Setor leitura",
+    ] = "Particular"
+    return base
+
+
 def main():
     df = pd.read_csv(ORIGEM, sep=";", low_memory=False)
     base = df.loc[
         df["IDADEMAE"].ne(99),
-        ATRIBUTOS + ["ANO", "PARTO", "RACACORMAE", "BAIXO_PESO", "NEGRA"],
+        ATRIBUTOS + ["ANO", "PARTO", "RACACORMAE", "BAIXO_PESO", "NEGRA", "CODESTAB", "CODMUNNASC"],
     ].dropna(subset=ATRIBUTOS).copy()
+    base = setor_hospital(base)
 
     X = StandardScaler().fit_transform(base[ATRIBUTOS].to_numpy(dtype=float))
     ks = np.arange(1, 11)
@@ -87,12 +125,16 @@ def main():
             "Via de parto": base["PARTO"].map(via),
             "Baixo peso": np.where(base["BAIXO_PESO"].eq(1), "Sim", "Não"),
             "Raça/cor": base["RACACORMAE"].map(raca),
+            "Setor": base["Setor leitura"],
+            "Estabelecimento": base["Estabelecimento leitura"],
         }
     )
     saida.to_csv(DESTINO, index=False, encoding="utf-8-sig")
+    saida.to_excel(DESTINO_XLSX, index=False, sheet_name="Agrupamentos")
     print(f"k = {k}")
     print(f"{len(saida):,} linhas em {DESTINO}")
     print(saida.groupby("Grupo").size().to_string())
+    print(saida["Setor"].value_counts(dropna=False).to_string())
 
 
 if __name__ == "__main__":
